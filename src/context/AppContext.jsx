@@ -111,7 +111,8 @@ import { toast } from 'react-hot-toast'
 import { useNavigate } from "react-router-dom";
 
 
-axios.defaults.baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
+axios.defaults.baseURL = import.meta.env.VITE_BASE_URL || "http://16.171.144.91:5000";
+// axios.defaults.baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
 
 export const AppContext = createContext();
 
@@ -179,12 +180,17 @@ export const AppProvider = ({children})=>{
 
     // useEffect to fetch user data when token is available 
 
-    useEffect(()=>{
+    useEffect(() => {
         if(token){
-            axios.defaults.headers.common['Authorization'] = `${token}`
-            fetchUser()
+            // Set the token correctly for all axios requests
+            axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+            fetchUser();
+        } else {
+            // Remove header if token is not available
+            delete axios.defaults.headers.common['Authorization'];
         }
-    },[token]);
+    }, [token]);
+
 
 
     const value = {
